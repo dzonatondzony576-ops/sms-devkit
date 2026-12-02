@@ -35,7 +35,7 @@ inline void game_init(void)
   }
   SMS_autoSetUpTextRenderer();
   SMS_printatXY(0, 0, "Sonic Mega Collection Sms Edition!");
-    SMS_setSpriteSize(SMS_SPRITE_8x8);
+    SMS_setSpriteSize(SPRITESIZE8x8);
   SMS_load1bppTiles(hero_tile, 256, 1, 0, 0x0F);
   hero = SMS_addSprite(hero_x, hero_y, 0);
   SMS_displayOn();
