@@ -39,29 +39,17 @@ inline void game_init(void)
 inline void game_tick(void)
 {
   // EXAMPLE
-  static uint8_t scroll_x = 9, scroll_y = 184;
-  static int8_t scroll_vx = 1, scroll_vy = -1;
+  static uint8_t scroll_x = 0, scroll_y = 40;
+
+  if (SMS_getKeysStatus() & PORT_A_KEY_UP)    { scroll_y--; }
+  if (SMS_getKeysStatus() & PORT_A_KEY_DOWN)  { scroll_y++; }
+  if (SMS_getKeysStatus() & PORT_A_KEY_LEFT)  { scroll_x--; }
+  if (SMS_getKeysStatus() & PORT_A_KEY_RIGHT) { scroll_x++; }
+
   SMS_setBGScrollX(scroll_x);
-  SMS_setBGScrollY(scroll_y + 40);
-  if (scroll_x >= 152 || scroll_x < 8)
-  {
-    scroll_vx = -scroll_vx;
-#ifdef USEPSGLIB
-    PSGSFXPlay(bleep_psg, 0);
-#endif
-  }
-  scroll_x += scroll_vx;
-  if (scroll_y > 184)
-  {
-    scroll_vy = -scroll_vy;
-#ifdef USEPSGLIB
-    PSGSFXPlay(bloop_psg, 0);
-#endif
-  }
-  scroll_y += scroll_vy;
+  SMS_setBGScrollY(scroll_y);
   // END:EXAMPLE
 }
-
 /**
  * BOILERPLATE / STRUCTURAL FUNCTIONS BELOW
  */
