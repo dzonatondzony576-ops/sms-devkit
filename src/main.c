@@ -39,8 +39,6 @@ inline void game_init(void)
   SMS_load1bppTiles(hero_tile, 256, 1, 0, 0x0F);
   hero = SMS_addSprite(hero_x, hero_y, 0);
   SMS_displayOn();
-
-  SMS_displayOn();
   // END:EXAMPLE
 }
 
@@ -49,17 +47,15 @@ inline void game_init(void)
  */
 inline void game_tick(void)
 {
-  // EXAMPLE
-  static uint8_t scroll_x = 0, scroll_y = 40;
+    // EXAMPLE
+  if (SMS_getKeysStatus() & PORT_A_KEY_UP)    { hero_y--; }
+  if (SMS_getKeysStatus() & PORT_A_KEY_DOWN)  { hero_y++; }
+  if (SMS_getKeysStatus() & PORT_A_KEY_LEFT)  { hero_x--; }
+  if (SMS_getKeysStatus() & PORT_A_KEY_RIGHT) { hero_x++; }
 
-  if (SMS_getKeysStatus() & PORT_A_KEY_UP)    { scroll_y--; }
-  if (SMS_getKeysStatus() & PORT_A_KEY_DOWN)  { scroll_y++; }
-  if (SMS_getKeysStatus() & PORT_A_KEY_LEFT)  { scroll_x--; }
-  if (SMS_getKeysStatus() & PORT_A_KEY_RIGHT) { scroll_x++; }
-
-  SMS_setBGScrollX(scroll_x);
-  SMS_setBGScrollY(scroll_y);
+  SMS_updateSpritePosition(hero, hero_x, hero_y);
   // END:EXAMPLE
+  
 }
 /**
  * BOILERPLATE / STRUCTURAL FUNCTIONS BELOW
