@@ -14,6 +14,12 @@ static bool paused = false;
 /**
  * ADD ONE-OFF GAME INITIALIZATION CODE HERE!
  */
+
+// OUR HERO!
+const unsigned char hero_tile[8] = {0x3C,0x7E,0xFF,0xDB,0xFF,0x66,0x00,0x00};
+static uint8_t hero_x = 40, hero_y = 40;
+static unsigned char hero = 0;
+
 inline void game_init(void)
 {
   // EXAMPLE
@@ -29,6 +35,11 @@ inline void game_init(void)
   }
   SMS_autoSetUpTextRenderer();
   SMS_printatXY(0, 0, "Sonic Mega Collection Sms Edition!");
+    SMS_setSpriteSize(SMS_SPRITE_8x8);
+  SMS_load1bppTiles(hero_tile, 256, 1, 0, 0x0F);
+  hero = SMS_addSprite(hero_x, hero_y, 0);
+  SMS_displayOn();
+
   SMS_displayOn();
   // END:EXAMPLE
 }
