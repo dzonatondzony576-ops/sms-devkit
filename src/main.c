@@ -28,7 +28,7 @@ inline void game_init(void)
     }
   }
   SMS_autoSetUpTextRenderer();
-  SMS_printatXY(0, 0, "Hello, world!");
+  SMS_printatXY(0, 0, "Sonic Mega Collection Sms Edition!");
   SMS_displayOn();
   // END:EXAMPLE
 }
